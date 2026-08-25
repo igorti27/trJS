@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      #visor,
+      #inputs,
+      #teclado {
+        width: 100vw;
+        height: 30vh;
+      }
+      button{
+        width: 3em;
+        height: 3em;
+        background-color: rgb(234, 233, 233);
+      }
+     
+      input{
+        border-radius: 24px;
+        height: 3em;
+        border: none;
+      }
+       
+      [disabled = "false"]{
+        color: red;
+      }
+
+      [disabled = "false"]{
+        color: green;
+      }
+
+      body{
+        background: linear-gradient(#e9e8e8, #fff);
+      }
+
+      button:hover{
+        background-color: gray;
+      }
+    </style>
+  </head>
+  <body class="m-0 p-0 vh-100 vw-100">
+    <div class="container-fluid min-vh-100 d-flex flex-column align-items-center p-4">
+      <div id="inputs" class="container d-flex flex-column align-items-center m-0 gap-3">
+        <input id="hexadecimal" placeholder="HEX" pattern="[0-9,A-F]+" class="vw-10"></input>
+        <input id="decimal" placeholder="DEC" pattern="[0-9]+"  class="vw-10"></input>
+        <input id="octal" placeholder="OCT"  pattern="[0-7]+"   class="vw-10"></input>
+        <input id="binario" placeholder="BIN" pattern="[0-1]+" class="vw-10"></input>
+      </div>
+      <div id="teclado" class = "d-flex flex-column mt-5">
+        <div class="d-flex flex-row align-items-center gap-2 justify-content-center mt-2">
+          <button id="botaoA" class="btnHex" disabled="false">A</button>
+          <button id="botaoB" class="btnHex" disabled="false">B</button>
+          <button id="botao7" class="btnOctal" disabled="false">7</button>
+          <button id="botao8" class="btnDecimal" disabled="false">8</button>
+          <button id="botao9" class="btnDecimal" disabled="false">9</button>
+        </div>
+        <div class="d-flex flex-row align-items-center gap-2 justify-content-center mt-2">
+          <button id="botaoC" class="btnHex" disabled="false">C</button>
+          <button id="botaoD" class="btnHex" disabled="false">D</button>
+          <button id="botao4" class="btnOctal" disabled="false">4</button>
+          <button id="botao5" class="btnOctal" disabled="false">5</button>
+          <button id="botao6" class="btnOctal" disabled="false">6</button>
+        </div>
+        <div class="d-flex flex-row align-items-center gap-2 justify-content-center mt-2">
+          <button id="botaoE" class="btnHex" disabled="false">E</button>
+          <button id="botaoF" class="btnHex" disabled="false">F</button>
+          <button id="botao1" class="btnBinario" disabled="false">1</button>
+          <button id="botao2" class="btnOctal" disabled="false">2</button>
+          <button id="botao3" class="btnOctal" disabled="false">3</button>
+        </div>
+        <div class="d-flex flex-row align-items-end gap-2 justify-content-center mt-2">
+          <button id="parantesesEsq">&#40;</button>
+          <button id="parenteseDir">&#41;</button>
+          <button id="maisMenos">&#177;</button>
+          <button id="botao0" class="btnBinario" disabled="false">0</button>
+          <button id="igual">&equals;</button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script>
+
+     
+
+     $(document).ready(function(){
+         const decimalValor = $("#decimal").val();
+         const hexadecimalValor = $("#hexadecimal").val();
+         const octalValor = $("#octal").val();
+         const binarioValor = $("#binario").val();
+
+         const decimal = $("#decimal");
+         const hexadecimal = $("#hexadecimal");
+         const octal = $("#octal");
+         const binario = $("#binario");
+         
+         decimal.click(function(){
+            $(".btnHex").attr("disabled","true");
+            $(".btnDecimal").attr("disabled","false");
+            $(".btnOctal").attr("disabled","false");
+            $(".btnBinario").attr("disabled","false");
+            
+         })
+
+         octal.click(function(){
+            $(".btnHex").attr("disabled","true");
+            $(".btnDecimal").attr("disabled","true");
+            $(".btnOctal").attr("disabled","false");
+            $(".btnBinario").attr("disabled","false");
+
+            
+         })
+
+         hexadecimal.clik(function(){
+            $(".btnHex").attr("disabled","false");
+            $(".btnDecimal").attr("disabled","false");
+            $(".btnOctal").attr("disabled","false");
+            $(".btnBinario").attr("disabled","false");
+
+         })
+
+         binario.clik(function(){
+            $(".btnHex").attr("disabled","true");
+            $(".btnDecimal").attr("disabled","true");
+            $(".btnOctal").attr("disabled","true");
+            $(".btnBinario").attr("disabled","false");
+         })
+         
+     });
+
+
+    function binarioDecimal(bin) {
+      return parseInt(bin,2).toString(10);
+      //Pega bin
+      //parseInt(bin), pega a string e a transforma em um numero na  base 2 (binário)
+      //bin é a string que será transformado e 2 é a base que será tranformada a String
+      //toString(10) pega esse binário e o transforma em base 10 e em uma String
+    }
+
+    function binarioHexadecimal(bin) {
+      return parseInt(bin, 2).toString(16);
+    }
+
+    function binarioOctal(bin) {
+      return parseInt(bin, 2).toString(8);
+    }
+
+    function octalDecimal(oct) {
+      return parseInt(oct, 8).toString(10);
+    }
+
+    function octalBinario(oct) {
+      return parseInt(oct, 8).toString(2);
+    }
+
+    function octalHexadecimal(oct) {
+      return parseInt(oct, 8).toString(16);
+    }
+
+    function hexadecimalDecimal(hex) {
+      return parseInt(hex, 16).toString(10);
+    }
+
+    function hexadecimalOctal(hex) {
+      return parseInt(hex, 16).toString(8);
+    }
+
+    function hexadecimalBinario(hex) {
+      return parseInt(hex, 16).toString(2);
+    }
+
+    function decimalBinario(dec) {
+      let numero = parseInt(dec);
+      let bin = "";
+
+
+      while (numero > 0) {
+        let restoDivisao = numero % 2;
+        bin += restoDivisao;
+        numero = Math.floor(numero / 2);
+      }
+
+      let result = bin.split("").reverse().join("");
+
+      return result;
+    }
+
+    function decimalOctal(dec) {
+      let numero = parseInt(dec);
+      let oct = "";
+
+      while (numero > 0) {
+        let restoDivisao = numero % 8;
+        oct += restoDivisao;
+        numero = Math.floor(numero / 8);
+      }
+
+      let result = oct.split("").reverse().join("");
+
+      return result;
+    }
+
+    function decimalhexaDecimal(dec) {
+      let numero = parseInt(dec);
+      let hex = "";
+
+      while (numero > 0) {
+        let restoDivisao = numero % 16;
+        if (restoDivisao === 10) {
+          hex += "A";
+        } else if (restoDivisao === 11) {
+          hex += "B";
+        } else if (restoDivisao === 12) {
+          hex += "C";
+        } else if (restoDivisao === 13) {
+          hex += "D";
+        } else if (restoDivisao === 14) {
+          hex += "E";
+        } else if (restoDivisao === 15) {
+          hex += "F";
+        } else {
+          hex += restoDivisao;
+        }
+
+        numero = Math.floor(numero / 16);
+      }
+
+      let result = hex.split("").reverse().join("");
+
+      return result;
+    }
+  </script>
+</html>

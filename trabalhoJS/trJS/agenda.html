@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toasti</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <style>
+      input {
+        border-radius: 24px;
+        background-color: rgb(189, 187, 187);
+        height: 2em;
+        border: none;
+      }
+
+      textarea {
+        background-color: rgb(189, 187, 187);
+        border: none;
+        border-radius: 10px;
+        height: 10em;
+      }
+
+      label {
+        font-family:
+          "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(black, lightgray);
+      }
+
+      svg {
+        color: white;
+      }
+
+      svg {
+        position: absolute;
+      }
+
+      .card {
+        min-height: 250px;
+        background-color: rgb(41, 41, 41);
+        color: white;
+      }
+
+      #btnFeito {
+        background-color: greenyellow;
+      }
+
+      #btnExclusao {
+        background-color: rgb(246, 49, 49);
+      }
+
+      .modal-content {
+        background-color: black;
+        color: white;
+      }
+    </style>
+  </head>
+  <body id="body">
+    <div class="container d-flex flex-column min-vh-100 min-vw-100 p-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="2rem"
+        height="2rem"
+        fill="currentColor"
+        class="bi bi-plus-lg mt-2 ms-auto"
+        viewBox="0 0 16 16"
+        data-bs-toggle="modal"
+        data-bs-target="#adicionarTarefa"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"
+        />
+      </svg>
+      <div id="listasTarefas" class="row mt-2 g-5 ml-auto ms-auto"></div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="adicionarTarefa"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">
+              Adicionando Tarefa...
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form class="d-flex flex-column">
+              <label for="titulo">Título:</label>
+              <input type="text" id="titulo" />
+              <label for="texto">Tarefa:</label>
+              <textarea id="texto" rows="5" style="resize: none"></textarea>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-warning"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-info" onclick="criarTarefa()">
+              Criar Tarefa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+  <script src="jquery.4.0.0.js"></script>
+  <script defer>
+    window.onload =
+      // Ao abrir a janela, busca pelas tarefas existentes e as revela
+      () => {
+        let t = JSON.parse(localStorage.getItem("tarefas")) || [];
+        mostrarTarefas(t);
+      };
+
+    function mostrarTarefas(arrayTarefas) {
+      let html = "";
+
+      let tarefas = arrayTarefas.filter((tarefa) => tarefa.status === false);
+
+      let j = 0;
+
+      for (let index = 0; index < arrayTarefas.length; index++) {
+        if (arrayTarefas[index].status === false) {
+          tarefas[j] = arrayTarefas[index];
+          j++;
+        }
+      }
+
+      tarefas.forEach((tarefa) => {
+        html += `
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 min-h-63">
+          <div class="card h-100" data-id = ${tarefa.id}>
+          <h5 class="card-header">${tarefa.titulo}</h5>
+            <div class="card-body">
+            <h5 class="card-title">Data criação: ${tarefa.dataCriacao}</h5>
+            <p class="card-text">
+            ${tarefa.descricao}
+            </p>
+        <a class="btn" id="btnFeito" data-status-feito=${tarefa.status} onclick="marcarFeito(${tarefa.id})">Feito</a>
+        <a class="btn" id="btnExclusao" onclick="excluirTarefa(${tarefa.id})">Excluir</a>
+      </div>
+    </div>
+    </div>`;
+      });
+
+      $("#listasTarefas").html(html);
+    }
+
+    let id = parseInt(localStorage.getItem("id")) || 1;
+
+    function criarTarefa() {
+      let titulo = $("#titulo").val();
+      let descricao = $("#texto").val();
+      let data = new Date();
+      let dataHora = data.toLocaleString("pt-br"); // tranforma no formato de data e hora BR;
+
+      let tarefa = {
+        titulo: titulo,
+        descricao: descricao,
+        id: id,
+        dataCriacao: dataHora,
+        status: false,
+      };
+
+      let tarefas = JSON.parse(localStorage.getItem("tarefas")) || []; // Parse: Transforma o objeto JSON em um objeto JS
+      tarefas.push(tarefa);
+
+      localStorage.setItem("tarefas", JSON.stringify(tarefas)); // Transforma em uma String em formato JSON
+
+      id++;
+      localStorage.setItem("id", id.toString()); // armzena o id;
+
+      $("#titulo").val(""); // Limpa o input
+      $("#texto").val(""); // Limpa  o textarea
+
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("adicionarTarefa"),
+      ).hide();
+
+      mostrarTarefas(tarefas);
+    }
+
+    function excluirTarefa(tarefaId) {
+      let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+      let novaListaDeTarefas = tarefas.filter(
+        (tarefa) => tarefa.id !== tarefaId,
+      );
+
+      localStorage.setItem("tarefas", JSON.stringify(novaListaDeTarefas));
+      mostrarTarefas(novaListaDeTarefas);
+    }
+
+    function marcarFeito(idTarefa) {
+      let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+      let tarefasFeitas = tarefas.map((tarefa) => {
+        if (tarefa.id === idTarefa) {
+          tarefa.status = true;
+        }
+
+        return tarefa;
+      });
+
+      localStorage.setItem("tarefas", JSON.stringify(tarefasFeitas));
+      mostrarTarefas(tarefasFeitas);
+    }
+  </script>
+</html>
